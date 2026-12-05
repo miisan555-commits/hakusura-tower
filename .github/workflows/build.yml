@@ -15,14 +15,13 @@ jobs:
           node-version: 20
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
-      - name: Install Linux dependencies
-        if: matrix.platform == 'ubuntu-latest'
-        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
-      - name: Initialize Tauri App
+      - name: Setup Web Assets and Tauri
         run: |
+          mkdir dist
+          cp index.html dist/
           npm init -y
           npm install @tauri-apps/cli@latest
-          npx tauri init --app-name "HakusuraTower" --window-title "ハクスラの塔" --frontend-dist "https://miisan555-commits.github.io/%E7%99%BD%E8%94%B5%E3%82%BF%E3%83%AF%E3%83%BC/" --dev-url "https://miisan555-commits.github.io/%E7%99%BD%E8%94%B5%E3%82%BF%E3%83%AF%E3%83%BC/" --ci
+          npx tauri init --app-name "HakusuraTower" --window-title "ハクスラの塔" --frontend-dist "../dist" --dev-url "../dist" --ci
       - name: Build App
         run: npx tauri build
       - uses: actions/upload-artifact@v4
