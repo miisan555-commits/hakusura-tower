@@ -21,7 +21,7 @@ jobs:
           cp index.html dist/
           npm init -y
           npm install @tauri-apps/cli@latest
-          npx tauri init --app-name "HakusuraTower" --window-title "ハクスラの塔" --frontend-dist "../dist" --dev-url "../dist" --ci
+          npx tauri init --app-name "HakusuraTower" --window-title "ハクスラの塔" --frontend-dist "../dist" --dev-url "http://localhost:1420" --ci
       - name: Build App
         run: npx tauri build
       - uses: actions/upload-artifact@v4
